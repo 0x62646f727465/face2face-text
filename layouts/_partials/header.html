@@ -1,0 +1,37 @@
+{{- /*
+Top bar: link to the contents, language menus on a text page, theme switch.
+
+@context {page} .
+*/ -}}
+{{- $contents := site.Home -}}
+{{- with .Params.contentsPage -}}
+  {{- with site.GetPage . -}}
+    {{- $contents = . -}}
+  {{- else -}}
+    {{- errorf "%s: contentsPage %q does not exist" $.Path . -}}
+  {{- end -}}
+{{- end -}}
+<header class="bar">
+<div class="bar-start">
+{{- if ne $contents.RelPermalink .RelPermalink -}}
+<a class="icon" href="{{ $contents.RelPermalink }}" title="{{ T "backToContents" }}" aria-label="{{ T "backToContents" }}"><svg viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M9 6h11.5M9 12h11.5M9 18h11.5M4 6h.01M4 12h.01M4 18h.01"/></svg></a>
+{{- end -}}
+</div>
+<div class="bar-end">
+{{- partial "hooks/header-end.html" . -}}
+<button type="button" id="theme" class="icon" data-dark="{{ T "darkTheme" }}" data-light="{{ T "lightTheme" }}" hidden>
+<svg class="moon" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M20 14.5A8.5 8.5 0 0 1 9.5 4 8.5 8.5 0 1 0 20 14.5z"/></svg>
+<svg class="sun" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><circle cx="12" cy="12" r="4"/><path d="M12 2.5v3M12 18.5v3M2.5 12h3M18.5 12h3M5.3 5.3l2.1 2.1M16.6 16.6l2.1 2.1M5.3 18.7l2.1-2.1M16.6 7.4l2.1-2.1"/></svg>
+</button>
+</div>
+{{- if .Params.original }}
+{{- $versions := partialCached "versions.html" . .Path }}
+<div id="languages" hidden>
+{{- range $side, $id := slice "left" "right" }}
+<div class="half"><span class="select"><select id="{{ $id }}" aria-label="{{ T (printf "%sPage" $id) }}" autocomplete="off">
+{{- range $i, $v := $versions }}<option value="{{ $v.code }}"{{ if eq $i $side }} selected{{ end }}>{{ $v.name }}</option>{{ end -}}
+</select></span></div>
+{{- end }}
+</div>
+{{- end }}
+</header>

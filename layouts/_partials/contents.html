@@ -1,0 +1,74 @@
+{{- /*
+Cover on the left-hand page, contents and search on the right-hand page.
+The home page lists every top-level section, a section page lists itself.
+
+@context {page} . The home page or a section.
+*/ -}}
+{{- $sections := slice . -}}
+{{- if .IsHome }}{{ $sections = site.Sections }}{{ end -}}
+{{- $volumes := slice -}}
+{{- $originals := slice -}}
+{{- $translations := slice -}}
+{{- range $sections -}}
+  {{- $texts := where .RegularPagesRecursive "Params.original" "ne" nil -}}
+  {{- if $texts -}}
+    {{- $volumes = $volumes | append (dict "section" . "texts" $texts.ByTitle) -}}
+  {{- end -}}
+  {{- range $texts -}}
+    {{- range $i, $v := partialCached "versions.html" . .Path -}}
+      {{- if $i -}}
+        {{- $translations = $translations | append $v.code -}}
+      {{- else -}}
+        {{- $originals = $originals | append $v.code -}}
+      {{- end -}}
+    {{- end -}}
+  {{- end -}}
+{{- end -}}
+{{- $heading := cond .IsHome "h2" "h1" }}
+<div class="book cover">
+<div class="row">
+<div class="page left">{{ partial "cover.html" . }}</div>
+<div class="page right">
+{{ printf `<%s class="title">%s</%s>` $heading (htmlEscape (cond .IsHome (T "contents") .Title)) $heading | safeHTML }}
+{{ with .Content }}<div class="introduction">{{ . }}</div>{{ end }}
+<button type="button" id="toggle" aria-controls="search" aria-expanded="false" hidden>{{ T "search" }}</button>
+<form id="search" role="search" autocomplete="off" hidden>
+<label for="query">{{ T "titleOrAuthor" }}</label>
+<input type="search" id="query" autocorrect="off" autocapitalize="none" spellcheck="false">
+{{- range slice (dict "id" "original" "label" "originalLanguage" "codes" $originals) (dict "id" "translation" "label" "translationLanguage" "codes" $translations) }}
+{{- $codes := .codes }}
+<div class="half">
+<label for="{{ .id }}">{{ T .label }}</label>
+<span class="select"><select id="{{ .id }}"><option value="">{{ T "allLanguages" }}</option>
+{{- range site.Params.textLanguages }}{{ if in $codes .code }}<option value="{{ .code }}">{{ .name }}</option>{{ end }}{{ end -}}
+</select></span>
+</div>
+{{- end }}
+</form>
+<div id="contents">
+{{- range $volumes }}
+{{- $folios := partialCached "folios.html" .section.FirstSection .section.FirstSection.Path }}
+<div class="volume">
+{{- if gt (len $volumes) 1 }}
+<h3 class="volume-title">{{ .section.Title }}</h3>
+{{- end }}
+<ul>
+{{- range .texts }}
+{{- $versions := partialCached "versions.html" . .Path }}
+{{- $first := index $versions 0 }}
+{{- $words := slice (or .Params.author "") }}
+{{- $codes := slice }}
+{{- range $i, $v := $versions }}
+{{- $words = $words | append $v.title }}
+{{- if $i }}{{ $codes = $codes | append $v.code }}{{ end }}
+{{- end }}
+<li data-words="{{ delimit $words " " }}" data-original="{{ $first.code }}" data-translations="{{ delimit $codes " " }}"><a href="{{ .RelPermalink }}"><span class="name"><span lang="{{ $first.code }}"{{ if $first.rtl }} dir="rtl"{{ end }}>{{ $first.title }}</span> <span class="language">({{ $first.name }})</span>{{ with .Params.author }} <span class="author">{{ . }}</span>{{ end }}</span><span class="folio">{{ index $folios .RelPermalink }}</span></a></li>
+{{- end }}
+</ul>
+</div>
+{{- end }}
+</div>
+<p id="nothing" role="status" data-text="{{ T "nothingFound" }}"></p>
+</div>
+</div>
+</div>

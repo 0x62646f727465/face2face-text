@@ -1,0 +1,11 @@
+{{ define "main" }}
+{{- if .Params.original -}}
+{{ partial "book.html" . }}
+{{- else }}
+<article class="prose">
+<h1 class="title">{{ .Title }}</h1>
+{{ .Content }}
+</article>
+{{- end }}
+{{ end }}
+{{ define "scripts" }}{{ if .Params.original }}{{ partial "script.html" "js/reader.js" }}{{ end }}{{ end }}

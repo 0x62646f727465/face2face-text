@@ -1,0 +1,12 @@
+name = "face2face-text"
+license = "MIT"
+licenselink = "https://github.com/0x62646f727465/face2face-text/blob/main/LICENSE"
+description = "Shows one text facing another, like an open bilingual pocket book, and one below the other on small screens."
+homepage = "https://github.com/0x62646f727465/face2face-text"
+demosite = "https://llwl.bl.lc/public/"
+tags = ["bilingual", "book", "dark mode", "languages", "lyrics", "minimal", "poetry", "reading", "responsive", "translation"]
+features = ["facing pages", "responsive: side by side, or stacked on small screens", "search and language filters", "light and dark themes", "right-to-left languages", "no dependencies", "print styles"]
+
+[author]
+  name = "B."
+  homepage = "https://github.com/0x62646f727465"

@@ -1,0 +1,36 @@
+name: Test
+
+on:
+  push:
+    branches: [main]
+  pull_request:
+
+permissions:
+  contents: read
+
+jobs:
+  build:
+    runs-on: ubuntu-latest
+    strategy:
+      matrix:
+        # Oldest supported version (see hugo.toml), then the latest release.
+        hugo: ['0.158.0', 'latest']
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          path: face2face-text
+
+      - name: Install Hugo
+        env:
+          VERSION: ${{ matrix.hugo }}
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          if [ "$VERSION" = latest ]; then
+            VERSION=$(gh release view --repo gohugoio/hugo --json tagName --jq '.tagName | ltrimstr("v")')
+          fi
+          gh release download "v$VERSION" --repo gohugoio/hugo --pattern "hugo_${VERSION}_linux-amd64.tar.gz" --output hugo.tar.gz
+          tar -xzf hugo.tar.gz hugo
+          ./hugo version
+
+      - name: Build the example site
+        run: ./hugo --source face2face-text/exampleSite --panicOnWarning --printPathWarnings

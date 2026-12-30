@@ -1,0 +1,11 @@
+{{- /*
+Site title, one line per line of params.coverTitle when it is set.
+
+@context {page} .
+*/ -}}
+{{- $tag := cond .IsHome "h1" "p" -}}
+{{- $lines := slice -}}
+{{- range split (strings.TrimSpace (or site.Params.coverTitle site.Title)) "\n" -}}
+  {{- $lines = $lines | append (htmlEscape (strings.TrimSpace .)) -}}
+{{- end -}}
+{{- printf `<%s class="cover-title">%s</%s>` $tag (delimit $lines "<br>") $tag | safeHTML -}}

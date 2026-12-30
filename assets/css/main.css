@@ -1,0 +1,154 @@
+/*
+ * face2face-text
+ *
+ * Written for browsers released since 2012: no custom properties, grid or flexbox.
+ * To change the look, add assets/css/custom.css to your site: it is loaded after this file.
+ */
+
+/* Base */
+* { -moz-box-sizing: border-box; box-sizing: border-box; }
+[hidden] { display: none !important; }
+html { -webkit-text-size-adjust: 100%; -ms-text-size-adjust: 100%; background: #f2f0ea; color: #211f1c; }
+body { margin: 0; font: 17px/1.55 "Iowan Old Style", "Palatino Linotype", Palatino, "Book Antiqua", Georgia, serif; }
+header, main, article { display: block; }
+a { color: inherit; text-decoration: none; }
+h1, h2, h3, p, ul { margin: 0; padding: 0; font-weight: normal; }
+button, input, select { margin: 0; font: inherit; color: inherit; background: none; border: 0; -webkit-border-radius: 0; border-radius: 0; }
+button { cursor: pointer; -webkit-appearance: none; }
+a:focus, button:focus, select:focus { outline: 2px solid #6b665d; outline-offset: 2px; }
+a:focus:not(:focus-visible), button:focus:not(:focus-visible), select:focus:not(:focus-visible) { outline: 0; }
+
+/* Top bar */
+.bar { max-width: 1040px; margin: 0 auto; padding: 14px 44px; overflow: hidden; color: #6b665d; }
+.bar-start { float: left; margin-left: -12px; }
+.bar-end { float: right; margin-right: -12px; text-align: right; }
+.text .bar-start, .text .bar-end { min-width: 76px; }
+.bar-start, .bar-end { min-height: 44px; }
+.icon { display: inline-block; width: 44px; height: 44px; padding: 12px; vertical-align: top; color: #6b665d; }
+.icon:hover { color: #211f1c; }
+.icon svg { display: block; width: 20px; height: 20px; fill: none; stroke: currentColor; stroke-width: 1.5; stroke-linecap: round; stroke-linejoin: round; }
+#theme .sun { display: none; }
+
+/* Menus: plain text and a small arrow */
+.select { position: relative; display: inline-block; max-width: 100%; }
+.select select { width: 100%; height: 44px; padding: 0 20px 0 0; font-size: 16px; cursor: pointer; -webkit-appearance: none; -moz-appearance: none; appearance: none; }
+.select select::-ms-expand { display: none; }
+.select option { background: #f2f0ea; color: #211f1c; }
+.select:after, #toggle:after { content: ""; position: absolute; right: 4px; top: 50%; margin-top: -2px; border: 4px solid transparent; border-top-color: #6b665d; border-bottom-width: 0; pointer-events: none; }
+.half { float: left; width: 50%; }
+
+/* Both language menus meet above the fold */
+#languages { overflow: hidden; }
+#languages .half { padding: 0 12px; text-align: left; }
+#languages .half:first-child { text-align: right; }
+#languages select:hover { color: #211f1c; }
+
+/* Open book: two pages, one fold */
+.book { display: table; table-layout: fixed; width: 100%; max-width: 1040px; margin: 24px auto 0; }
+.row { display: table-row; }
+.page { display: table-cell; width: 50%; padding: 0 56px 1.55em; vertical-align: top; }
+.right { border-left: 1px solid #d2cdc2; }
+.title { padding-bottom: 1.55em; font-size: 16px; line-height: 1.5; letter-spacing: .12em; text-align: center; text-transform: uppercase; }
+.language { color: #6b665d; }
+.title .language { letter-spacing: 0; text-transform: none; white-space: nowrap; }
+.head .title { padding-bottom: 0; }
+.head .page { padding-bottom: 2.4em; }
+.head .author { padding-top: .3em; font-size: 15px; text-align: center; color: #6b665d; }
+.line { display: block; padding-left: 1.4em; text-indent: -1.4em; }
+[dir="rtl"] .line { padding-left: 0; padding-right: 1.4em; }
+.line.highlight { background: #e3dfd4; }
+.version { display: none; }
+.version.active { display: block; }
+.foot .page { padding-top: 1.55em; padding-bottom: 0; font-size: 15px; color: #6b665d; }
+.foot .right { text-align: right; }
+.notes { max-width: 1040px; margin: 40px auto; padding: 0 56px; font-size: 15px; color: #6b665d; }
+.notes p + p { margin-top: .8em; }
+.notes a, .prose a, .introduction a { text-decoration: underline; }
+
+/* Cover and contents */
+.cover .page { height: 440px; padding-top: 72px; }
+.cover-title { font-size: 30px; line-height: 1.3; text-align: center; }
+.introduction { padding-bottom: 1.55em; }
+#toggle { position: relative; display: block; height: 44px; margin-bottom: 6px; padding: 0 20px 0 0; font-size: 15px; color: #6b665d; }
+#toggle:hover { color: #211f1c; }
+#toggle[aria-expanded="true"]:after { border-top-width: 0; border-bottom: 4px solid #6b665d; }
+#search { overflow: hidden; padding: 6px 0 22px; }
+#search label { display: block; font-size: 15px; color: #6b665d; }
+#search input { display: block; width: 100%; height: 40px; margin-bottom: 18px; padding: 0; border-bottom: 1px solid #8a8479; -webkit-appearance: none; -moz-appearance: none; appearance: none; }
+#search input::-webkit-search-cancel-button { -webkit-appearance: none; }
+#search input::-ms-clear { display: none; }
+#search input:focus { outline: 0; border-bottom: 2px solid #211f1c; }
+#search .half { padding-right: 12px; }
+#search .half + .half { padding: 0 0 0 12px; }
+#search .select { display: block; border-bottom: 1px solid #8a8479; }
+#search select { height: 40px; }
+#contents { clear: both; padding-top: 10px; border-top: 1px solid #d2cdc2; }
+#contents ul { list-style: none; }
+#contents li a { display: block; overflow: hidden; padding: 8px 0; }
+#contents li a:hover [lang] { text-decoration: underline; }
+.volume + .volume { margin-top: 18px; }
+.volume-title { padding-top: 8px; font-size: 15px; color: #6b665d; }
+.name { float: left; max-width: 85%; }
+.name .author { display: block; font-size: 15px; color: #6b665d; }
+.folio { float: right; color: #6b665d; }
+#nothing { color: #6b665d; }
+
+/* Other pages */
+.prose { max-width: 640px; margin: 24px auto; padding: 0 28px; }
+.prose p, .prose ul { margin-bottom: 1.55em; }
+.prose ul { padding-left: 1.4em; }
+
+/* Tablet */
+@media (max-width: 900px) {
+  body { font-size: 16px; }
+  .bar { padding-left: 28px; padding-right: 28px; }
+  .page { padding-left: 28px; padding-right: 28px; }
+  .notes { padding: 0 28px; }
+}
+
+/* Phone held upright: each translation goes below its stanza */
+@media (max-width: 600px) {
+  body { font-size: 17px; }
+  .bar { padding: 8px 20px; }
+  .text .bar-start, .text .bar-end { min-width: 54px; }
+  #languages .half { padding: 0 8px; }
+  .book { display: block; margin-top: 12px; }
+  .row { display: block; padding: 0 20px 1.9em; }
+  .page { display: block; width: auto; padding: 0; }
+  .right { margin-top: .5em; padding-left: 1.4em; color: #6b665d; }
+  .title { padding-bottom: 0; }
+  .head .page { padding-bottom: 0; }
+  .head .right { padding-left: 0; border-left: 0; }
+  .foot { display: none; }
+  .notes { margin: 8px auto 32px; padding: 0 20px; }
+  .cover .page { height: auto; padding-top: 28px; }
+  .cover .right { margin-top: 28px; padding-left: 0; border-left: 0; border-top: 1px solid #d2cdc2; color: inherit; }
+  .cover .title { padding-bottom: 1em; }
+}
+
+/* Dark theme */
+.dark { background: #171614; color: #d3cdc1; color-scheme: dark; }
+.dark a:focus, .dark button:focus, .dark select:focus { outline-color: #9a9385; }
+.dark .bar, .dark .icon, .dark .language, .dark .author, .dark .folio, .dark .foot .page, .dark .notes,
+.dark .volume-title, .dark #toggle, .dark #nothing, .dark #search label { color: #9a9385; }
+.dark .icon:hover, .dark #languages select:hover, .dark #toggle:hover { color: #d3cdc1; }
+.dark .right, .dark #contents { border-color: #35322d; }
+.dark .line.highlight { background: #2a2723; }
+.dark .select option { background: #171614; color: #d3cdc1; }
+.dark .select:after, .dark #toggle:after { border-top-color: #9a9385; }
+.dark #toggle[aria-expanded="true"]:after { border-bottom-color: #9a9385; }
+.dark #search input, .dark #search .select { border-color: #787266; }
+.dark #search input:focus { border-color: #d3cdc1; }
+.dark #theme .sun { display: block; }
+.dark #theme .moon { display: none; }
+@media (max-width: 600px) {
+  .dark .right { color: #9a9385; }
+  .dark .cover .right { color: inherit; }
+}
+
+/* Paper */
+@media print {
+  html, .dark { background: #fff; color: #000; }
+  .bar, #toggle, #search { display: none; }
+  .row { page-break-inside: avoid; }
+}

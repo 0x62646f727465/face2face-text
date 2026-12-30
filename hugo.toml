@@ -1,0 +1,37 @@
+# Languages a text can be written in. A site can replace this list with its own.
+# The order is the display order: the first translation found opens on the right-hand page.
+[params]
+  [[params.textLanguages]]
+    code = 'en'
+    name = 'English'
+  [[params.textLanguages]]
+    code = 'fr'
+    name = 'Français'
+  [[params.textLanguages]]
+    code = 'es'
+    name = 'Español'
+  [[params.textLanguages]]
+    code = 'de'
+    name = 'Deutsch'
+  [[params.textLanguages]]
+    code = 'it'
+    name = 'Italiano'
+  [[params.textLanguages]]
+    code = 'pt'
+    name = 'Português'
+  [[params.textLanguages]]
+    code = 'la'
+    name = 'Latina'
+  [[params.textLanguages]]
+    code = 'ar'
+    name = 'العربية'
+    rtl = true
+  [[params.textLanguages]]
+    code = 'he'
+    name = 'עברית'
+    rtl = true
+
+[module]
+  [module.hugoVersion]
+    extended = false
+    min = '0.158.0'

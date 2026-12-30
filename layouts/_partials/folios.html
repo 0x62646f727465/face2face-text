@@ -1,0 +1,14 @@
+{{- /*
+Numbers the texts of a volume like the pages of a book: two pages per text, in
+date order, so that adding a text does not renumber the others.
+
+Use partialCached with the section path as variant.
+
+@context {page} . A top-level section.
+@returns {map} Left-hand page number by permalink.
+*/ -}}
+{{- $folios := dict -}}
+{{- range $i, $text := (where .RegularPagesRecursive "Params.original" "ne" nil).ByDate -}}
+  {{- $folios = merge $folios (dict $text.RelPermalink (add 2 (mul 2 $i))) -}}
+{{- end -}}
+{{- return $folios -}}

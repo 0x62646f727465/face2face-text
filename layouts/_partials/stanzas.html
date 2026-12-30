@@ -1,0 +1,11 @@
+{{- /*
+Splits a plain text into stanzas. A blank line separates two stanzas.
+Typewriter apostrophes become typographic ones.
+
+@context {string} . The text.
+@returns {[]string}
+*/ -}}
+{{- $text := replace . "\r" "" -}}
+{{- $text = replace $text "'" "’" -}}
+{{- $text = replaceRE `\n[ \t]*(\n[ \t]*)+` "\n\n" (strings.TrimSpace $text) -}}
+{{- return (split $text "\n\n") -}}

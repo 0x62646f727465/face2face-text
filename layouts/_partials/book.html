@@ -1,0 +1,48 @@
+{{- /*
+A text as an open book: one row per stanza, so that both pages stay aligned.
+Each cell holds every version, only the active one is displayed.
+
+@context {page} . A page with params.original.
+*/ -}}
+{{- $page := . -}}
+{{- $versions := partialCached "versions.html" . .Path -}}
+{{- $folios := partialCached "folios.html" .FirstSection .FirstSection.Path -}}
+{{- $folio := index $folios .RelPermalink -}}
+{{- $sides := slice "left" "right" -}}
+{{- $byline := slice -}}
+{{- range slice .Params.author .Params.year -}}
+  {{- with . }}{{ $byline = $byline | append (string .) }}{{ end -}}
+{{- end }}
+<article class="book" id="book">
+<div class="row head">
+{{- range $side, $name := $sides }}
+<div class="page {{ $name }}">
+{{- range $i, $v := $versions }}
+<h{{ add $side 1 }} class="title version{{ if eq $i $side }} active{{ end }}" lang="{{ $v.code }}"{{ if $v.rtl }} dir="rtl"{{ end }}>{{ $v.title }}{{ if not $i }} <span class="language">({{ $v.name }})</span>{{ end }}</h{{ add $side 1 }}>
+{{- end }}
+{{- if and (not $side) $byline }}
+<p class="author">{{ delimit $byline ", " }}</p>
+{{- end }}
+</div>
+{{- end }}
+</div>
+{{- range $n, $_ := (index $versions 0).stanzas }}
+<div class="row">
+{{- range $side, $name := $sides }}
+<div class="page {{ $name }}">
+{{- range $i, $v := $versions }}
+<p class="stanza version{{ if eq $i $side }} active{{ end }}" lang="{{ $v.code }}"{{ if $v.rtl }} dir="rtl"{{ end }}>
+{{- if lt $n (len $v.stanzas) }}{{ range split (index $v.stanzas $n) "\n" }}<span class="line">{{ . }}</span>
+{{ end }}{{ end -}}
+</p>
+{{- end }}
+</div>
+{{- end }}
+</div>
+{{- end }}
+<div class="row foot">
+<div class="page left">{{ $folio }}</div>
+<div class="page right">{{ add $folio 1 }}</div>
+</div>
+</article>
+{{ with .Content }}<div class="notes">{{ . }}</div>{{ end }}

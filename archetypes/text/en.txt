@@ -1,0 +1,4 @@
+First line of the original
+Second line
+
+A blank line starts a new stanza

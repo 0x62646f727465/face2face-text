@@ -1,0 +1,12 @@
+baseURL = 'https://example.org/'
+locale = 'en-US'
+title = 'Face to Face'
+theme = 'face2face-text'
+themesDir = '../..'
+disableKinds = ['taxonomy', 'term']
+
+[params]
+  description = 'Public domain songs and poems, with their translations on the facing page.'
+  coverTitle = """
+    Face
+    to Face"""

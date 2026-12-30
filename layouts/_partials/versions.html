@@ -1,0 +1,57 @@
+{{- /*
+Returns every version of a text: the original first, then its translations in
+the order of params.textLanguages.
+
+Use partialCached with the page path as variant.
+
+@context {page} .
+@returns {[]map} Each map has: code, name, rtl, title, stanzas.
+*/ -}}
+{{- $page := . -}}
+{{- $titles := or .Params.titles dict -}}
+{{- $original := slice -}}
+{{- $translations := slice -}}
+{{- $known := slice -}}
+
+{{- range site.Params.textLanguages -}}
+  {{- $language := . -}}
+  {{- $known = $known | append (printf "%s.txt" .code) -}}
+  {{- with $page.Resources.Get (printf "%s.txt" .code) -}}
+    {{- $isOriginal := eq $language.code $page.Params.original -}}
+    {{- $title := $page.Title -}}
+    {{- if not $isOriginal -}}
+      {{- $title = or (index $titles (lower $language.code)) $title -}}
+    {{- end -}}
+    {{- $version := dict
+      "code" $language.code
+      "name" $language.name
+      "rtl" (or $language.rtl false)
+      "title" (replace $title "'" "’")
+      "stanzas" (partial "stanzas.html" .Content)
+    -}}
+    {{- if $isOriginal -}}
+      {{- $original = $original | append $version -}}
+    {{- else -}}
+      {{- $translations = $translations | append $version -}}
+    {{- end -}}
+  {{- end -}}
+{{- end -}}
+
+{{- range .Resources.Match "*.txt" -}}
+  {{- if not (in $known .Name) -}}
+    {{- warnf "%s: %s is ignored, its language is not in params.textLanguages" $page.Path .Name -}}
+  {{- end -}}
+{{- end -}}
+{{- if not $original -}}
+  {{- errorf "%s: the original text %s.txt is missing, or its language is not in params.textLanguages" .Path .Params.original -}}
+{{- else if not $translations -}}
+  {{- errorf "%s: no translation found" .Path -}}
+{{- else -}}
+  {{- $expected := len (index $original 0).stanzas -}}
+  {{- range $translations -}}
+    {{- if ne (len .stanzas) $expected -}}
+      {{- warnf "%s: %s.txt has %d stanzas, the original has %d" $page.Path .code (len .stanzas) $expected -}}
+    {{- end -}}
+  {{- end -}}
+{{- end -}}
+{{- return ($original | append $translations) -}}

@@ -1,0 +1,10 @@
+{{- /*
+Loads a script from assets/.
+
+Scripts are fingerprinted but not minified: the minifier may emit syntax newer than ES5.
+
+@context {string} . Path of the script, relative to assets/.
+*/ -}}
+{{- with resources.Get . | fingerprint -}}
+<script src="{{ .RelPermalink }}" integrity="{{ .Data.Integrity }}" crossorigin="anonymous"></script>
+{{- end -}}
