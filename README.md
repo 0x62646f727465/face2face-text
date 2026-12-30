@@ -127,7 +127,7 @@ defaultContentLanguage = 'en' # language of the interface: en, fr, es, de or it
   noindex = false
   # Title on the cover, one line per line
   coverTitle = """
-    Learn Language
+    Learning Languages
     With Lyrics"""
 
   # Languages of the texts. This list replaces the default one.
